@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Aidlink",
-    "slug": "Aidlink",
+    "slug": "aidlink",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.salonik.aidlink"
     },
     "web": {
       "output": "static",
@@ -43,6 +44,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5e760663-17ee-441a-9d41-bdf41536f925"
+      }
+    },
+    "owner": "salonik"
   }
 }

@@ -1,37 +1,38 @@
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
-import React, { useState } from 'react';
-import { Alert, Button, TextInput, View } from 'react-native';
-import { auth, db } from './firebaseConfig';
+import React from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-export default function RegisterScreen() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
-  const handleSignUp = async () => {
-    try {
-      // 1. Create the user in Firebase Auth
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-
-      // 2. Save additional user info to Firestore using their UID
-      await setDoc(doc(db, "users", user.uid), {
-        email: user.email,
-        createdAt: new Date().toISOString(),
-        role: "user"
-      });
-
-      Alert.alert("Success!", "Account created and data saved.");
-    } catch (error) {
-      Alert.alert("Error", error.message);
-    }
-  };
-
+export default function DashboardScreen({
+  uid, email, onLogout
+}: {
+  uid: string; email: string; onLogout: () => void;
+}) {
   return (
-    <View style={{ padding: 50 }}>
-      <TextInput placeholder="Email" onChangeText={setEmail} value={email} />
-      <TextInput placeholder="Password" secureTextEntry onChangeText={setPassword} value={password} />
-      <Button title="Sign Up" onPress={handleSignUp} />
+    <View style={styles.container}>
+      <Text style={styles.title}>🤖 Dashboard</Text>
+      <Text style={styles.sub}>Logged in as</Text>
+      <Text style={styles.email}>{email}</Text>
+
+      {/* Add your dashboard content here */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>✅ Connected</Text>
+        <Text style={styles.cardText}>Firebase + OpenAI ready</Text>
+      </View>
+
+      <TouchableOpacity style={styles.logout} onPress={onLogout}>
+        <Text style={styles.logoutText}>Log Out</Text>
+      </TouchableOpacity>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container:  { flex: 1, backgroundColor: '#0f0f0f', padding: 24, paddingTop: 60 },
+  title:      { fontSize: 28, fontWeight: '800', color: '#fff', marginBottom: 4 },
+  sub:        { color: '#888', fontSize: 14, marginTop: 16 },
+  email:      { color: '#6C63FF', fontSize: 16, fontWeight: '600', marginBottom: 24 },
+  card:       { backgroundColor: '#1a1a1a', borderRadius: 14, padding: 20, marginBottom: 16 },
+  cardTitle:  { color: '#fff', fontWeight: '700', fontSize: 16, marginBottom: 4 },
+  cardText:   { color: '#aaa', fontSize: 14 },
+  logout:     { marginTop: 'auto', backgroundColor: '#2a2a2a', borderRadius: 10, padding: 16, alignItems: 'center' },
+  logoutText: { color: '#ff4d4d', fontWeight: '700', fontSize: 15 },
+});
